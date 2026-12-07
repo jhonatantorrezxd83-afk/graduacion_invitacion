@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invitación de Graduación | Ariana Jael Santos Quiroga</title>
+  <meta name="description" content="Te invitamos al Solemne Acto de Graduación de Ariana Jael Santos Quiroga - Domingo 13 de Diciembre de 2026, 17:00 p.m." />
+  <meta property="og:title" content="🎓 Invitación de Graduación - Ariana Jael Santos Quiroga" />
+  <meta property="og:description" content="Domingo 13 de Diciembre de 2026 | 17:00 p.m. | Salón de Eventos 'Coronita de Oro', El Alto." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-deep: #060d1f;
+      --bg-navy: #0c1a36;
+      --card-bg: rgba(12, 24, 50, 0.88);
+      --gold-light: #f9e7a9;
+      --gold-main: #d4af37;
+      --gold-dark: #9c761b;
+      --text-light: #f4f1e8;
+      --text-muted: #c8d0e0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: 'Montserrat', sans-serif;
+      background: radial-gradient(circle at top, #132852 0%, var(--bg-navy) 45%, var(--bg-deep) 100%);
+      color: var(--text-light);
+      overflow-x: hidden;
+    }
+
+    /* Fondo de partículas doradas */
+    #particles-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      max-width: 640px;
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      border-radius: 18px;
+      padding: 48px 34px 40px;
+      text-align: center;
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.65),
+        0 0 35px rgba(212, 175, 55, 0.14),
+        inset 0 0 28px rgba(212, 175, 55, 0.06);
+      animation: cardAppear 1s ease-out both;
+    }
+
+    /* Marco interior elegante */
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+
+    /* Adornos en las esquinas */
+    .corner {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      pointer-events: none;
+      opacity: 0.85;
+    }
+    .corner-tl { top: 18px; left: 18px; border-top: 2px solid var(--gold-main); border-left: 2px solid var(--gold-main); border-top-left-radius: 6px; }
+    .corner-tr { top: 18px; right: 18px; border-top: 2px solid var(--gold-main); border-right: 2px solid var(--gold-main); border-top-right-radius: 6px; }
+    .corner-bl { bottom: 18px; left: 18px; border-bottom: 2px solid var(--gold-main); border-left: 2px solid var(--gold-main); border-bottom-left-radius: 6px; }
+    .corner-br { bottom: 18px; right: 18px; border-bottom: 2px solid var(--gold-main); border-right: 2px solid var(--gold-main); border-bottom-right-radius: 6px; }
+
+    /* Animaciones escalonadas */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: fadeUp 0.85s ease-out forwards;
+    }
+    .d1 { animation-delay: 0.15s; }
+    .d2 { animation-delay: 0.30s; }
+    .d3 { animation-delay: 0.45s; }
+    .d4 { animation-delay: 0.60s; }
+    .d5 { animation-delay: 0.75s; }
+    .d6 { animation-delay: 0.90s; }
+    .d7 { animation-delay: 1.05s; }
+
+    /* Birrete */
+    .cap-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: floatCap 3.4s ease-in-out infinite;
+    }
+    .cap-icon svg {
+      width: 58px;
+      height: 58px;
+      filter: drop-shadow(0 4px 12px rgba(212, 175, 55, 0.45));
+    }
+
+    .subtitle-top {
+      font-family: 'Cinzel', serif;
+      font-size: 0.82rem;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 18px;
+    }
+
+    .parents {
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      line-height: 1.55;
+      color: var(--text-light);
+      margin-bottom: 14px;
+    }
+
+    .parents span {
+      display: block;
+    }
+
+    .invite-text {
+      font-size: 0.95rem;
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--text-muted);
+      max-width: 480px;
+      margin: 0 auto 18px;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 18px auto;
+      max-width: 300px;
+    }
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-main), transparent);
+    }
+    .divider-diamond {
+      width: 8px;
+      height: 8px;
+      background: var(--gold-light);
+      transform: rotate(45deg);
+      box-shadow: 0 0 10px var(--gold-main);
+    }
+
+    /* Nombre de la graduada con brillo dorado */
+    .graduate-name {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.6rem, 8vw, 3.85rem);
+      font-weight: 400;
+      line-height: 1.22;
+      margin: 6px 0 10px;
+      background: linear-gradient(120deg, #c99a2e 0%, #fff1b8 32%, #e0b949 55%, #fff5cc 78%, #b8871f 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 5s linear infinite;
+      padding: 4px 0;
+    }
+
+    .school {
+      font-family: 'Cinzel', serif;
+      font-size: 0.92rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 24px;
+    }
+
+    /* Cuenta regresiva */
+    .countdown-title {
+      font-size: 0.74rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      max-width: 420px;
+      margin: 0 auto 28px;
+    }
+
+    .time-box {
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 12px;
+      padding: 12px 6px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .time-box:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold-light);
+    }
+    .time-value {
+      font-family: 'Cinzel', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1.1;
+    }
+    .time-label {
+      font-size: 0.68rem;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Detalles del evento */
+    .details-box {
+      background: rgba(6, 13, 31, 0.55);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: 14px;
+      padding: 22px 20px;
+      margin: 0 auto 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .detail-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .detail-label {
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold-main);
+      font-weight: 600;
+    }
+
+    .detail-value {
+      font-size: 0.98rem;
+      color: var(--text-light);
+      line-height: 1.5;
+    }
+
+    .detail-value strong {
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    /* Botón único de Google Maps */
+    .cta-container {
+      margin: 8px 0 26px;
+    }
+
+    .btn-maps {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #0b1426;
+      background: linear-gradient(135deg, #f9e7a9 0%, #d4af37 55%, #b58821 100%);
+      padding: 14px 28px;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    .btn-maps:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 12px 30px rgba(212, 175, 55, 0.5);
+      filter: brightness(1.05);
+    }
+
+    .btn-maps:active {
+      transform: translateY(0);
+    }
+
+    .btn-maps svg {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+    }
+
+    /* Padrinos */
+    .godparents {
+      margin: 0 auto 22px;
+    }
+    .godparents-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.82rem;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--gold-main);
+      margin-bottom: 8px;
+    }
+    .godparents-names {
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: var(--text-light);
+      font-weight: 400;
+    }
+
+    /* Pie de tarjeta */
+    .footer-note {
+      font-style: italic;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .footer-date {
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      letter-spacing: 1.5px;
+      color: var(--gold-light);
+      opacity: 0.9;
+    }
+
+    @keyframes cardAppear {
+      from { opacity: 0; transform: scale(0.96) translateY(16px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatCap {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 220% center; }
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 38px 20px 32px;
+      }
+      .parents {
+        font-size: 1.02rem;
+      }
+      .countdown {
+        gap: 7px;
+      }
+      .time-value {
+        font-size: 1.3rem;
+      }
+      .btn-maps {
+        width: 100%;
+        padding: 14px 18px;
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
+
+  <main class="wrapper">
+    <section class="card">
+      <span class="corner corner-tl"></span>
+      <span class="corner corner-tr"></span>
+      <span class="corner corner-bl"></span>
+      <span class="corner corner-br"></span>
+
+      <!-- Icono de birrete -->
+      <div class="cap-icon reveal d1" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="goldGrad" x1="6" y1="12" x2="58" y2="52" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFF2B8"/>
+              <stop offset="50%" stop-color="#D4AF37"/>
+              <stop offset="100%" stop-color="#9C761B"/>
+            </linearGradient>
+          </defs>
+          <path d="M32 10L4 23L32 36L60 23L32 10Z" fill="url(#goldGrad)"/>
+          <path d="M14 29.5V43.5C14 47.5 22 52 32 52C42 52 50 47.5 50 43.5V29.5L32 38L14 29.5Z" fill="url(#goldGrad)" fill-opacity="0.88"/>
+          <path d="M55 25.5V42" stroke="#F9E7A9" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="55" cy="44.5" r="3.2" fill="#F9E7A9"/>
+        </svg>
+      </div>
+
+      <p class="subtitle-top reveal d1">Solemne Acto de Graduación</p>
+
+      <div class="parents reveal d2">
+        <span>Efraín Gary Santos Apaza</span>
+        <span>Paola Quiroga Heredia</span>
+      </div>
+
+      <p class="invite-text reveal d2">
+        Saludan a Ud(s). muy cordialmente y tienen el agrado de invitarle(s) al Solemne Acto de Graduación de nuestra querida hija:
+      </p>
+
+      <div class="divider reveal d3"><span class="divider-diamond"></span></div>
+
+      <h1 class="graduate-name reveal d3">Ariana Jael Santos Quiroga</h1>
+      <p class="school reveal d4">Unidad Educativa &ldquo;Príncipe de Luz&rdquo;</p>
+
+      <!-- Cuenta regresiva -->
+      <div class="reveal d4">
+        <p class="countdown-title" id="countdown-title">Faltan</p>
+        <div class="countdown" id="countdown">
+          <div class="time-box">
+            <div class="time-value" id="days">00</div>
+            <div class="time-label">Días</div>
+          </div>
+          <div class="time-box">
+            <div class="time-value" id="hours">00</div>
+            <div class="time-label">Horas</div>
+          </div>
+          <div class="time-box">
+            <div class="time-value" id="minutes">00</div>
+            <div class="time-label">Minutos</div>
+          </div>
+          <div class="time-box">
+            <div class="time-value" id="seconds">00</div>
+            <div class="time-label">Segundos</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detalles del evento -->
+      <div class="details-box reveal d5">
+        <div class="detail-item">
+          <span class="detail-label">Fecha y Hora</span>
+          <span class="detail-value"><strong>Domingo 13 de Diciembre de 2026</strong> &bull; Hrs. <strong>17:00 p.m.</strong></span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Lugar</span>
+          <span class="detail-value">
+            Salón de Eventos <strong>&ldquo;Coronita de Oro&rdquo;</strong><br />
+            Zona Santiago II, Calle 9 N&deg; 31 &mdash; El Alto
+          </span>
+        </div>
+      </div>
+
+      <!-- Botón único de ubicación -->
+      <div class="cta-container reveal d6">
+        <a
+          class="btn-maps"
+          href="https://maps.app.goo.gl/4nYnHT6eGnM2bTR46"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/>
+          </svg>
+          Ver Ubicación en Google Maps
+        </a>
+      </div>
+
+      <div class="divider reveal d6"><span class="divider-diamond"></span></div>
+
+      <!-- Padrinos -->
+      <div class="godparents reveal d7">
+        <p class="godparents-title">Padrinos de Graduación</p>
+        <p class="godparents-names">
+          Cristian Santos Apaza<br />
+          Mery Rojas Surco
+        </p>
+      </div>
+
+      <!-- Pie -->
+      <div class="reveal d7">
+        <p class="footer-note">Agradecemos su gentil concurrencia</p>
+        <p class="footer-date">El Alto, 13 de Diciembre del 2026</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Cuenta regresiva al 13 de diciembre de 2026 a las 17:00 (Hora de Bolivia UTC-4)
+    const eventDate = new Date("2026-12-13T17:00:00-04:00").getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = eventDate - now;
+
+      if (diff <= 0) {
+        document.getElementById("countdown-title").textContent = "¡Llegó el gran día!";
+        document.getElementById("days").textContent = "00";
+        document.getElementById("hours").textContent = "00";
+        document.getElementById("minutes").textContent = "00";
+        document.getElementById("seconds").textContent = "00";
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("days").textContent = String(days).padStart(2, "0");
+      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Partículas doradas animadas en el fondo
+    const canvas = document.getElementById("particles-canvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function initParticles() {
+      particles = [];
+      const count = Math.min(60, Math.floor(window.innerWidth / 18));
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 2.2 + 0.6,
+          vy: -(Math.random() * 0.45 + 0.15),
+          vx: (Math.random() - 0.5) * 0.25,
+          alpha: Math.random() * 0.65 + 0.2,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const p of particles) {
+        p.y += p.vy;
+        p.x += p.vx;
+        p.phase += 0.02;
+
+        if (p.y < -10) {
+          p.y = canvas.height + 10;
+          p.x = Math.random() * canvas.width;
+        }
+        if (p.x < -10) p.x = canvas.width + 10;
+        if (p.x > canvas.width + 10) p.x = -10;
+
+        const twinkle = p.alpha * (0.65 + 0.35 * Math.sin(p.phase));
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(245, 217, 126, ${twinkle.toFixed(3)})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(animateParticles);
+    }
+
+    resizeCanvas();
+    initParticles();
+    animateParticles();
+
+    window.addEventListener("resize", () => {
+      resizeCanvas();
+      initParticles();
+    });
+  </script>
+</body>
+</html>
